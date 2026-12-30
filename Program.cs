@@ -77,11 +77,7 @@ namespace Sis_Biblioteca_ABC
                     case ConsoleKey.D3:
                     case ConsoleKey.NumPad3:
                         {
-                            Console.Clear();
-                            Console.ForegroundColor = ConsoleColor.Yellow;
-                            Console.WriteLine("=== Listar Livros ===");
-                            Console.ForegroundColor = ConsoleColor.White;
-
+                            ListarLivros.Executar(livros);
                             Console.ReadKey(true);
                             break;
                         }
@@ -89,11 +85,7 @@ namespace Sis_Biblioteca_ABC
                     case ConsoleKey.D4:
                     case ConsoleKey.NumPad4:
                         {
-                            Console.Clear();
-                            Console.ForegroundColor = ConsoleColor.Yellow;
-                            Console.WriteLine("=== Registrar Alunos ===");
-                            Console.ForegroundColor = ConsoleColor.White;
-                            
+                            RegistrarAlunos.Executar();
                             Console.ReadKey(true);
                             break;
                         }
@@ -101,11 +93,7 @@ namespace Sis_Biblioteca_ABC
                     case ConsoleKey.D5:
                     case ConsoleKey.NumPad5:
                         {
-                            Console.Clear();
-                            Console.ForegroundColor = ConsoleColor.Yellow;
-                            Console.WriteLine("=== Editar Alunos ===");
-                            Console.ForegroundColor = ConsoleColor.White;
-
+                            EditarAlunos.Executar();
                             Console.ReadKey(true);
                             break;
                         }
