@@ -23,16 +23,16 @@ A **Biblioteca ABC** é uma aplicação de console que controla o acervo, os alu
 
 ## 🖥️ Menu principal
 
-| Tecla | Opção | O que faz |
+| Tecla | Área | Opção |
 |:---:|---|---|
-| `1` | Registrar Livro | Cadastra um ou vários livros em sequência |
-| `2` | Editar Livros | Altera título, autor ou quantidade, ou exclui |
-| `3` | Listar Livros | Mostra o acervo |
-| `4` | Registrar Alunos | Cadastra um ou vários alunos em sequência |
-| `5` | Editar Alunos | Altera dados, ativa, desativa ou exclui |
-| `6` | Sair | Encerra o sistema |
-| `7` | Emprestar Livro | Liga um aluno a um livro |
-| `8` | Devolver Livro | Encerra um empréstimo aberto |
+| `1` | 📕 Livros | Registrar livro |
+| `2` | 📕 Livros | Editar ou excluir livro |
+| `3` | 📕 Livros | Listar livros |
+| `4` | 🎓 Alunos | Registrar aluno |
+| `5` | 🎓 Alunos | Editar ou excluir aluno |
+| `6` | 🔄 Empréstimos | Emprestar livro |
+| `7` | 🔄 Empréstimos | Devolver livro |
+| `0` | ⚙️ Sistema | Sair |
 
 > [!TIP]
 > No menu, basta apertar o número. Não precisa de Enter.
