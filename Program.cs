@@ -1,10 +1,15 @@
-
 using System;
+using System.Collections.Generic;
+using Sis.Biblioteca_ABC.Models;
+using Sis.Biblioteca_ABC.Opcoes;
+
 
 namespace Sis_Biblioteca_ABC
 {
     internal class Program
     {
+        static List<Livro> livros = new List<Livro>();
+
         static void Main(string[] args)
         {
             ConsoleKeyInfo tecla;
@@ -56,11 +61,7 @@ namespace Sis_Biblioteca_ABC
                     case ConsoleKey.D1:
                     case ConsoleKey.NumPad1:
                         {
-                            Console.Clear();
-                            Console.ForegroundColor = ConsoleColor.Yellow;
-                            Console.WriteLine("=== Registrar Livro ===");
-                            Console.ForegroundColor = ConsoleColor.White;
-
+                            RegistrarLivro.Executar(livros);
                             Console.ReadKey(true);
                             break;
                         }
@@ -68,11 +69,7 @@ namespace Sis_Biblioteca_ABC
                     case ConsoleKey.D2:
                     case ConsoleKey.NumPad2:
                         {
-                            Console.Clear();
-                            Console.ForegroundColor = ConsoleColor.Yellow;
-                            Console.WriteLine("=== Editar Livros ===");
-                            Console.ForegroundColor = ConsoleColor.White;
-
+                            EditarLivro.Executar(livros);
                             Console.ReadKey(true);
                             break;
                         }
@@ -145,6 +142,20 @@ namespace Sis_Biblioteca_ABC
                      tecla.Key != ConsoleKey.NumPad6);
 
             Console.ResetColor();
+        }
+
+        internal static string Ler(string pergunta)
+        {
+            Console.Write(pergunta);
+            return Console.ReadLine() ?? "";
+        }
+
+        internal static int LerNumero(string pergunta)
+        {
+            int numero;
+            while (!int.TryParse(Ler(pergunta), out numero))
+                Console.WriteLine("Digite um número.");
+            return numero;
         }
     }
 }
