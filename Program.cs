@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using Sis.Biblioteca_ABC.Models;
 using Sis.Biblioteca_ABC.Opcoes;
 
-
 namespace Sis_Biblioteca_ABC
 {
     internal class Program
@@ -13,155 +12,90 @@ namespace Sis_Biblioteca_ABC
         static List<Aluno> alunos = dados.Alunos;
         static List<Emprestimo> emprestimos = dados.Emprestimos;
 
-
-        
         static void Main(string[] args)
         {
-            ConsoleKeyInfo tecla;
+            char opcao;
 
             do
             {
-                Console.Clear();
-                Console.ForegroundColor = ConsoleColor.Green;
-                Console.WriteLine("=============================");
-                Console.ForegroundColor = ConsoleColor.Yellow;
-                Console.WriteLine("        BIBLIOTECA ABC        ");
-                Console.ForegroundColor = ConsoleColor.Green;
-                Console.WriteLine("=============================");
+                MostrarMenu();
+                opcao = Console.ReadKey(true).KeyChar;
 
-                Console.ForegroundColor = ConsoleColor.Blue;
-                Console.Write("[1]. ");
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.WriteLine("Registrar Livro");
-
-                Console.ForegroundColor = ConsoleColor.Blue;
-                Console.Write("[2]. ");
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.WriteLine("Editar Livros");
-
-                Console.ForegroundColor = ConsoleColor.Blue;
-                Console.Write("[3]. ");
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.WriteLine("Listar Livros");
-
-                Console.ForegroundColor = ConsoleColor.Blue;
-                Console.Write("[4]. ");
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.WriteLine("Registrar Alunos");
-
-                Console.ForegroundColor = ConsoleColor.Blue;
-                Console.Write("[5]. ");
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.WriteLine("Editar Alunos");
-
-                Console.ForegroundColor = ConsoleColor.Blue;
-                Console.Write("[6]. ");
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.WriteLine("Sair do Sistema");
-
-                Console.ForegroundColor = ConsoleColor.Blue;
-                Console.Write("[7]. ");
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.WriteLine("Emprestar Livro");
-
-                Console.ForegroundColor = ConsoleColor.Blue;
-                Console.Write("[8]. ");
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.WriteLine("Devolver Livro");
-
-                tecla = Console.ReadKey(true);
-
-                switch (tecla.Key)
+                switch (opcao)
                 {
-                    case ConsoleKey.D1:
-                    case ConsoleKey.NumPad1:
-                        {
-                            RegistrarLivro.Executar(livros);
-                            Console.ReadKey(true);
-                            break;
-                        }
-
-                    case ConsoleKey.D2:
-                    case ConsoleKey.NumPad2:
-                        {
-                            EditarLivro.Executar(livros, emprestimos);
-                            Console.ReadKey(true);
-                            break;
-                        }
-
-                    case ConsoleKey.D3:
-                    case ConsoleKey.NumPad3:
-                        {
-                            ListarLivros.Executar(livros);
-                            Console.ReadKey(true);
-                            break;
-                        }
-
-                    case ConsoleKey.D4:
-                    case ConsoleKey.NumPad4:
-                        {
-                            RegistrarAlunos.Executar(alunos);
-                            Console.ReadKey(true);
-                            break;
-                        }
-
-                    case ConsoleKey.D5:
-                    case ConsoleKey.NumPad5:
-                        {
-                            EditarAlunos.Executar(alunos, emprestimos);
-                            Console.ReadKey(true);
-                            break;
-                        }
-
-                    case ConsoleKey.D6:
-                    case ConsoleKey.NumPad6:
-                        {
-                            Console.Clear();
-                            Console.ForegroundColor = ConsoleColor.Yellow;
-                            Console.WriteLine("=== Sair ===");
-                            Console.ForegroundColor = ConsoleColor.White;
-
-                            Console.WriteLine("\nEncerrando o sistema...");
-
-                            break;
-                        }
-
-                    case ConsoleKey.D7:
-                    case ConsoleKey.NumPad7:
-                        {
-                            OpcoesEmprestimo.Emprestar(livros, alunos, emprestimos);
-                            Console.ReadKey(true);
-                            break;
-                        }
-
-                    case ConsoleKey.D8:
-                    case ConsoleKey.NumPad8:
-                        {
-                            OpcoesEmprestimo.Devolver(emprestimos);
-                            Console.ReadKey(true);
-                            break;
-                        }
-
+                    case '1': RegistrarLivro.Executar(livros); break;
+                    case '2': EditarLivro.Executar(livros, emprestimos); break;
+                    case '3': ListarLivros.Executar(livros); break;
+                    case '4': RegistrarAlunos.Executar(alunos); break;
+                    case '5': EditarAlunos.Executar(alunos, emprestimos); break;
+                    case '6': OpcoesEmprestimo.Emprestar(livros, alunos, emprestimos); break;
+                    case '7': OpcoesEmprestimo.Devolver(emprestimos); break;
+                    case '0': Console.WriteLine("\nEncerrando o sistema..."); break;
                     default:
-                        {
-                            Console.Clear();
-                            Console.ForegroundColor = ConsoleColor.Red;
-                            Console.WriteLine("ERRO!!!");
-                            Console.ForegroundColor = ConsoleColor.White;
-
-                            Console.WriteLine("\nOpção inválida!");
-                            Console.WriteLine("Pressione qualquer tecla para continuar...");
-
-                            Console.ReadKey(true);
-                            break;
-                        }
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("\nOpção inválida!");
+                        break;
                 }
 
                 Arquivo.Salvar(dados);
-            } while (tecla.Key != ConsoleKey.D6 &&
-                     tecla.Key != ConsoleKey.NumPad6);
+
+                if (opcao != '0')
+                    Pausar();
+
+            } while (opcao != '0');
 
             Console.ResetColor();
+        }
+
+        static void MostrarMenu()
+        {
+            Console.Clear();
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("╔══════════════════════════════╗");
+            Console.WriteLine("║        BIBLIOTECA ABC        ║");
+            Console.WriteLine("╚══════════════════════════════╝");
+
+            Secao("LIVROS");
+            Item('1', "Registrar livro");
+            Item('2', "Editar ou excluir livro");
+            Item('3', "Listar livros");
+
+            Secao("ALUNOS");
+            Item('4', "Registrar aluno");
+            Item('5', "Editar ou excluir aluno");
+
+            Secao("EMPRÉSTIMOS");
+            Item('6', "Emprestar livro");
+            Item('7', "Devolver livro");
+
+            Console.WriteLine();
+            Item('0', "Sair");
+
+            int abertos = emprestimos.FindAll(e => !e.Devolvido).Count;
+            Console.ForegroundColor = ConsoleColor.DarkGray;
+            Console.WriteLine($"\nLivros: {livros.Count} | Alunos: {alunos.Count} | Emprestados: {abertos}");
+            Console.ForegroundColor = ConsoleColor.White;
+        }
+
+        static void Secao(string nome)
+        {
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine($"\n {nome}");
+        }
+
+        static void Item(char numero, string texto)
+        {
+            Console.ForegroundColor = ConsoleColor.Blue;
+            Console.Write($"  [{numero}] ");
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine(texto);
+        }
+
+        static void Pausar()
+        {
+            Console.ForegroundColor = ConsoleColor.DarkGray;
+            Console.WriteLine("\nPressione qualquer tecla para voltar...");
+            Console.ReadKey(true);
         }
 
         internal static string Ler(string pergunta)
