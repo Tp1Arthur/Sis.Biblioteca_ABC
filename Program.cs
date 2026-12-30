@@ -9,6 +9,7 @@ namespace Sis_Biblioteca_ABC
     internal class Program
     {
         static List<Livro> livros = new List<Livro>();
+        static List<Aluno> alunos = new List<Aluno>();
 
         static void Main(string[] args)
         {
@@ -85,7 +86,7 @@ namespace Sis_Biblioteca_ABC
                     case ConsoleKey.D4:
                     case ConsoleKey.NumPad4:
                         {
-                            RegistrarAlunos.Executar();
+                            RegistrarAlunos.Executar(alunos);
                             Console.ReadKey(true);
                             break;
                         }
@@ -93,7 +94,7 @@ namespace Sis_Biblioteca_ABC
                     case ConsoleKey.D5:
                     case ConsoleKey.NumPad5:
                         {
-                            EditarAlunos.Executar();
+                            EditarAlunos.Executar(alunos);
                             Console.ReadKey(true);
                             break;
                         }
