@@ -8,9 +8,13 @@ namespace Sis_Biblioteca_ABC
 {
     internal class Program
     {
-        static List<Livro> livros = new List<Livro>();
-        static List<Aluno> alunos = new List<Aluno>();
+        static Dados dados = Arquivo.Carregar();
+        static List<Livro> livros = dados.Livros;
+        static List<Aluno> alunos = dados.Alunos;
+        static List<Emprestimo> emprestimos = dados.Emprestimos;
 
+
+        
         static void Main(string[] args)
         {
             ConsoleKeyInfo tecla;
@@ -55,6 +59,16 @@ namespace Sis_Biblioteca_ABC
                 Console.ForegroundColor = ConsoleColor.White;
                 Console.WriteLine("Sair do Sistema");
 
+                Console.ForegroundColor = ConsoleColor.Blue;
+                Console.Write("[7]. ");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine("Emprestar Livro");
+
+                Console.ForegroundColor = ConsoleColor.Blue;
+                Console.Write("[8]. ");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine("Devolver Livro");
+
                 tecla = Console.ReadKey(true);
 
                 switch (tecla.Key)
@@ -70,7 +84,7 @@ namespace Sis_Biblioteca_ABC
                     case ConsoleKey.D2:
                     case ConsoleKey.NumPad2:
                         {
-                            EditarLivro.Executar(livros);
+                            EditarLivro.Executar(livros, emprestimos);
                             Console.ReadKey(true);
                             break;
                         }
@@ -94,7 +108,7 @@ namespace Sis_Biblioteca_ABC
                     case ConsoleKey.D5:
                     case ConsoleKey.NumPad5:
                         {
-                            EditarAlunos.Executar(alunos);
+                            EditarAlunos.Executar(alunos, emprestimos);
                             Console.ReadKey(true);
                             break;
                         }
@@ -109,6 +123,22 @@ namespace Sis_Biblioteca_ABC
 
                             Console.WriteLine("\nEncerrando o sistema...");
 
+                            break;
+                        }
+
+                    case ConsoleKey.D7:
+                    case ConsoleKey.NumPad7:
+                        {
+                            OpcoesEmprestimo.Emprestar(livros, alunos, emprestimos);
+                            Console.ReadKey(true);
+                            break;
+                        }
+
+                    case ConsoleKey.D8:
+                    case ConsoleKey.NumPad8:
+                        {
+                            OpcoesEmprestimo.Devolver(emprestimos);
+                            Console.ReadKey(true);
                             break;
                         }
 
@@ -127,6 +157,7 @@ namespace Sis_Biblioteca_ABC
                         }
                 }
 
+                Arquivo.Salvar(dados);
             } while (tecla.Key != ConsoleKey.D6 &&
                      tecla.Key != ConsoleKey.NumPad6);
 

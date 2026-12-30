@@ -7,7 +7,7 @@ namespace Sis.Biblioteca_ABC.Opcoes
 {
     internal static class EditarAlunos
     {
-        public static void Executar(List<Aluno> alunos)
+        public static void Executar(List<Aluno> alunos, List<Emprestimo> emprestimos)
         {
             Console.Clear();
             Console.ForegroundColor = ConsoleColor.Yellow;
@@ -62,11 +62,17 @@ namespace Sis.Biblioteca_ABC.Opcoes
                     break;
 
                 case "5":
-                    aluno.Ativo = !aluno.Ativo;   // inverte true/false
+                    aluno.Ativo = !aluno.Ativo;
                     Console.WriteLine(aluno.Ativo ? "Aluno ativado!" : "Aluno desativado!");
                     break;
 
                 case "6":
+                    if (emprestimos.Exists(e => e.Aluno == aluno && !e.Devolvido))
+                    {
+                        Console.WriteLine("Este aluno tem empréstimo pendente.");
+                        break;
+                    }
+
                     if (Program.Ler("Excluir mesmo? (S/N): ").ToUpper() == "S")
                     {
                         alunos.Remove(aluno);

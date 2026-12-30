@@ -7,7 +7,7 @@ namespace Sis.Biblioteca_ABC.Opcoes
 {
     internal static class EditarLivro
     {
-        public static void Executar(List<Livro> livros)
+        public static void Executar(List<Livro> livros, List<Emprestimo> emprestimos)
         {
             Console.Clear();
             Console.ForegroundColor = ConsoleColor.Yellow;
@@ -51,12 +51,20 @@ namespace Sis.Biblioteca_ABC.Opcoes
                     int quantidade;
                     do
                     {
-                        quantidade = Program.LerNumero("Nova quantidade (1 a 20): ");
-                    } while (quantidade < 1 || quantidade > 20);
+                        quantidade = Program.LerNumero("Nova quantidade (0 a 20): ");
+                    } while (quantidade < 0 || quantidade > 20);
                     livro.Quantidade = quantidade;
+                    livro.Disponivel = quantidade > 0;
                     break;
 
                 case "4":
+                    // primeiro verifica, depois exclui
+                    if (emprestimos.Exists(e => e.Livro == livro && !e.Devolvido))
+                    {
+                        Console.WriteLine("Há empréstimo pendente deste livro.");
+                        break;
+                    }
+
                     if (Program.Ler("Excluir mesmo? (S/N): ").ToUpper() == "S")
                     {
                         livros.Remove(livro);
